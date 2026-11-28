@@ -479,7 +479,7 @@ test "routeAndExec delegates the resolved Zig binary with the flags forwarded" {
     ExecSpy.reset();
     try router.routeAndExec(tmp_path, &.{ "build", "-Dopt=1" });
     try std.testing.expectEqual(1, ExecSpy.calls);
-    try std.testing.expect(std.mem.endsWith(u8, ExecSpy.bin(0), "0.17.0" ++ std.fs.path.sep_str ++ "zig"));
+    try std.testing.expect(std.mem.endsWith(u8, ExecSpy.bin(0), "0.17.0" ++ std.fs.path.sep_str ++ Paths.zig_exe_name));
     try std.testing.expectEqual(2, ExecSpy.seen.len);
     try std.testing.expectEqualStrings("build", ExecSpy.seen[0]);
     try std.testing.expectEqualStrings("-Dopt=1", ExecSpy.seen[1]);
@@ -489,7 +489,7 @@ test "routeAndExec delegates the resolved Zig binary with the flags forwarded" {
     ExecSpy.reset();
     try router.routeAndExec(tmp_path, &.{});
     try std.testing.expectEqual(1, ExecSpy.calls);
-    try std.testing.expect(std.mem.endsWith(u8, ExecSpy.bin(0), "0.18.0" ++ std.fs.path.sep_str ++ "zig"));
+    try std.testing.expect(std.mem.endsWith(u8, ExecSpy.bin(0), "0.18.0" ++ std.fs.path.sep_str ++ Paths.zig_exe_name));
     try std.testing.expectEqual(0, ExecSpy.seen.len);
 }
 
@@ -543,7 +543,7 @@ test "routeAndExecZls honours ZLS_PATH and otherwise runs the paired install" {
         const start = std.mem.lastIndexOf(u8, bin, "zls-versions") orelse break :blk "missing";
         break :blk bin[start .. start + "zls-versions".len];
     });
-    try std.testing.expect(std.mem.endsWith(u8, ExecSpy.bin(1), "0.17.0" ++ std.fs.path.sep_str ++ "zls"));
+    try std.testing.expect(std.mem.endsWith(u8, ExecSpy.bin(1), "0.17.0" ++ std.fs.path.sep_str ++ Paths.zls_exe_name));
 
     // Without it, only the ZLS paired to the active Zig version runs.
     try env.put("ZLS_PATH", "");
@@ -551,7 +551,7 @@ test "routeAndExecZls honours ZLS_PATH and otherwise runs the paired install" {
     try router.routeAndExecZls(tmp_path, &.{});
     try std.testing.expectEqual(1, ExecSpy.calls);
     try std.testing.expect(std.mem.indexOf(u8, ExecSpy.bin(0), "zls-versions") != null);
-    try std.testing.expect(std.mem.endsWith(u8, ExecSpy.bin(0), "0.17.0" ++ std.fs.path.sep_str ++ "zls"));
+    try std.testing.expect(std.mem.endsWith(u8, ExecSpy.bin(0), "0.17.0" ++ std.fs.path.sep_str ++ Paths.zls_exe_name));
 }
 
 test "resolveZlsVersion auto-installs the paired ZLS or reports why it could not" {
