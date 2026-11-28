@@ -4,6 +4,8 @@
 
 Install, switch, and manage multiple [Zig](https://ziglang.org) compiler versions (stable releases and `master` builds) with automatic per-project version switching.
 
+![zvm demo](docs/demo.gif)
+
 ---
 
 ## Why zvm?
